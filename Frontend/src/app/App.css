@@ -1,0 +1,17 @@
+/* ===== Basic CSS Boilerplate ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background-color: #1C1C1C;
+  color: rgb(244, 243, 243);
+}

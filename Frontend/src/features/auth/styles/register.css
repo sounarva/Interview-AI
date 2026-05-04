@@ -1,0 +1,782 @@
+/* ============================================
+   Register Page - "Executive Precision" Design System
+   Designed with Google Stitch
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  --register-primary: #F97316;
+  --register-primary-dark: #EA580C;
+  --register-accent: #FB923C;
+  --register-accent-teal: #FBBF24;
+  --register-surface: #FFF9F2;
+  --register-surface-container: #FDE8D7;
+  --register-on-surface: #1C1B23;
+  --register-on-surface-variant: #474554;
+  --register-outline: #787586;
+  --register-outline-variant: #C8C4D7;
+  --register-error: #BA1A1A;
+  --register-card-border: #FCE1CE;
+  --register-input-border: #FCDDC7;
+  --register-shadow-purple: rgba(249, 115, 22, 0.08);
+  --register-shadow-soft: rgba(0, 0, 0, 0.03);
+  --register-gradient: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+  --register-radius-card: 16px;
+  --register-radius-input: 10px;
+  --register-radius-button: 12px;
+  --register-transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --register-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Page Container ── */
+.register-page {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--register-surface);
+  font-family: var(--register-font);
+  color: var(--register-on-surface);
+  overflow: hidden;
+}
+
+/* ── Hero Panel (Left) ── */
+.register-hero {
+  position: relative;
+  flex: 0 0 46%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 56px;
+  background: linear-gradient(160deg, #EA580C 0%, #F97316 30%, #FB923C 80%, #FBBF24 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Animated floating shapes ── */
+.register-hero::before,
+.register-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: heroFadeIn 1s ease-out forwards;
+}
+
+.register-hero::before {
+  width: 420px;
+  height: 420px;
+  top: -80px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  animation-delay: 0.2s;
+}
+
+.register-hero::after {
+  width: 320px;
+  height: 320px;
+  bottom: -60px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.18) 0%, transparent 70%);
+  animation-delay: 0.4s;
+}
+
+/* ── Decorative floating shapes ── */
+.hero-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: heroShapeFloat 6s ease-in-out infinite, heroFadeIn 0.8s ease-out forwards;
+}
+
+.hero-shape--1 {
+  width: 180px;
+  height: 180px;
+  top: 12%;
+  left: 8%;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation-delay: 0.3s, 0.3s;
+}
+
+.hero-shape--2 {
+  width: 100px;
+  height: 100px;
+  bottom: 18%;
+  right: 12%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  animation-delay: 0.6s, 0.6s;
+  animation-duration: 7s;
+}
+
+.hero-shape--3 {
+  width: 60px;
+  height: 60px;
+  top: 55%;
+  right: 25%;
+  background: rgba(251, 191, 36, 0.15);
+  animation-delay: 0.9s, 0.9s;
+  animation-duration: 5s;
+}
+
+.hero-shape--4 {
+  width: 140px;
+  height: 140px;
+  bottom: 30%;
+  left: 18%;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  animation-delay: 1.2s, 1.2s;
+  animation-duration: 8s;
+}
+
+.hero-shape--5 {
+  width: 40px;
+  height: 40px;
+  top: 25%;
+  right: 35%;
+  background: rgba(255, 255, 255, 0.12);
+  animation-delay: 0.5s, 0.5s;
+  animation-duration: 4s;
+}
+
+/* ── Glow orb ── */
+.hero-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  pointer-events: none;
+  animation: heroFadeIn 1.2s ease-out 0.6s forwards;
+}
+
+.hero-glow--purple {
+  top: 15%;
+  left: 20%;
+  background: rgba(234, 88, 12, 0.35);
+}
+
+.hero-glow--blue {
+  bottom: 20%;
+  right: 10%;
+  background: rgba(251, 191, 36, 0.3);
+}
+
+/* ── Hero Content ── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroContentIn 0.7s ease-out 0.3s forwards;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.hero-brand-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-brand-icon svg {
+  width: 26px;
+  height: 26px;
+  color: #fff;
+}
+
+.hero-brand-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+
+.hero-tagline {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 48px;
+}
+
+/* ── Trust chips ── */
+.hero-chips {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.01em;
+  transition: var(--register-transition);
+}
+
+.hero-chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.hero-chip-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.9;
+}
+
+/* ── Form Panel (Right) ── */
+.register-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 64px;
+  background: var(--register-surface);
+  position: relative;
+  overflow-y: auto;
+}
+
+/* ── Subtle background pattern ── */
+.register-form-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(249, 115, 22, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(251, 191, 36, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ── Form Card ── */
+.register-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 44px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--register-card-border);
+  border-radius: var(--register-radius-card);
+  box-shadow:
+    0 4px 24px var(--register-shadow-soft),
+    0 1px 3px var(--register-shadow-purple);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardIn 0.6s ease-out 0.5s forwards;
+}
+
+/* ── Form Header ── */
+.register-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.register-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--register-on-surface);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 4px 0;
+}
+
+.register-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--register-on-surface-variant);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Form ── */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Input Group with Floating Label ── */
+.register-input-group {
+  position: relative;
+}
+
+.register-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.register-input-icon {
+  position: absolute;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  color: var(--register-outline);
+  pointer-events: none;
+  transition: color var(--register-transition);
+  z-index: 1;
+}
+
+.register-input {
+  width: 100%;
+  height: 48px;
+  padding: 14px 16px 2px 48px;
+  font-family: var(--register-font);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--register-on-surface);
+  background: var(--register-surface);
+  border: 1.5px solid var(--register-input-border);
+  border-radius: var(--register-radius-input);
+  outline: none;
+  transition: all var(--register-transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.register-input::placeholder {
+  color: transparent;
+}
+
+.register-input:hover {
+  border-color: var(--register-outline);
+}
+
+.register-input:focus {
+  border-color: var(--register-primary);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+  background: #fff;
+}
+
+/* ── Floating Label ── */
+.register-label {
+  position: absolute;
+  left: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--register-outline);
+  pointer-events: none;
+  transition: all var(--register-transition);
+  background: transparent;
+  padding: 0 4px;
+  z-index: 1;
+}
+
+.register-input:focus ~ .register-label,
+.register-input:not(:placeholder-shown) ~ .register-label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--register-primary);
+  background: linear-gradient(to bottom, transparent 45%, var(--register-surface) 45%);
+}
+
+.register-input:focus ~ .register-label {
+  background: linear-gradient(to bottom, transparent 45%, #fff 45%);
+}
+
+/* ── Icon color change on focus ── */
+.register-input:focus ~ .register-input-icon,
+.register-input:not(:placeholder-shown) ~ .register-input-icon {
+  color: var(--register-primary);
+}
+
+/* ── Password Toggle ── */
+.register-password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--register-outline);
+  transition: all var(--register-transition);
+  z-index: 1;
+  padding: 0;
+}
+
+.register-password-toggle:hover {
+  background: var(--register-surface-container);
+  color: var(--register-primary);
+}
+
+.register-password-toggle:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.register-password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.register-input--password {
+  padding-right: 56px;
+}
+
+/* ── Submit Button ── */
+.register-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 2px;
+  font-family: var(--register-font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+  background: var(--register-gradient);
+  border: none;
+  border-radius: var(--register-radius-button);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--register-transition);
+  box-shadow:
+    0 4px 16px rgba(249, 115, 22, 0.3),
+    0 1px 3px rgba(249, 115, 22, 0.2);
+}
+
+.register-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--register-transition);
+}
+
+.register-submit:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 28px rgba(249, 115, 22, 0.35),
+    0 2px 6px rgba(249, 115, 22, 0.2);
+}
+
+.register-submit:hover::before {
+  opacity: 1;
+}
+
+.register-submit:active {
+  transform: translateY(0);
+  box-shadow:
+    0 2px 8px rgba(249, 115, 22, 0.3);
+}
+
+.register-submit:disabled,
+.register-submit:disabled:hover {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+.register-submit:disabled::before {
+  display: none;
+}
+
+.register-loading-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.register-spinner {
+  width: 18px;
+  height: 18px;
+  animation: registerSpin 1s linear infinite;
+}
+
+@keyframes registerSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Divider ── */
+.register-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0;
+}
+
+.register-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--register-outline-variant);
+  opacity: 0.6;
+}
+
+.register-divider-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--register-outline);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ── Google Button ── */
+.register-google {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--register-font);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--register-on-surface);
+  background: #fff;
+  border: 1.5px solid var(--register-input-border);
+  border-radius: var(--register-radius-button);
+  cursor: pointer;
+  transition: all var(--register-transition);
+}
+
+.register-google:hover {
+  border-color: var(--register-outline);
+  background: var(--register-surface);
+  box-shadow: 0 2px 12px var(--register-shadow-soft);
+  transform: translateY(-1px);
+}
+
+.register-google:active {
+  transform: translateY(0);
+}
+
+.register-google-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ── Footer Text ── */
+.register-footer {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--register-on-surface-variant);
+}
+
+.register-footer-link {
+  color: var(--register-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--register-transition);
+  cursor: pointer;
+}
+
+.register-footer-link:hover {
+  color: var(--register-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Trust footer ── */
+.register-trust {
+  position: relative;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--register-outline);
+  line-height: 1.5;
+}
+
+.register-trust-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  opacity: 0.6;
+}
+
+/* ── Animations ── */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroShapeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+  66% {
+    transform: translateY(8px) rotate(-1deg);
+  }
+}
+
+@keyframes heroContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Grid noise texture overlay ── */
+.register-hero-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* ── Accessibility & Focus ── */
+.register-input:focus-visible {
+  outline: 2px solid var(--register-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.register-submit:focus-visible,
+.register-google:focus-visible {
+  outline: 2px solid var(--register-primary);
+  outline-offset: 2px;
+}
+
+.register-password-toggle:focus-visible {
+  outline: 2px solid var(--register-primary);
+  outline-offset: 2px;
+}
+
+/* ── Responsive guard (keep desktop form nice at smaller viewports) ── */
+@media (max-width: 1200px) {
+  .register-hero {
+    flex: 0 0 42%;
+    padding: 48px 40px;
+  }
+  
+  .hero-tagline {
+    font-size: 30px;
+  }
+  
+  .register-form-panel {
+    padding: 40px 48px;
+  }
+}
+
+@media (max-width: 960px) {
+  .register-hero {
+    flex: 0 0 38%;
+    padding: 40px 32px;
+  }
+  
+  .hero-tagline {
+    font-size: 26px;
+  }
+  
+  .hero-subtitle {
+    font-size: 14px;
+  }
+  
+  .hero-chips {
+    gap: 8px;
+  }
+  
+  .hero-chip {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  
+  .register-card {
+    padding: 40px 36px;
+  }
+}
