@@ -186,9 +186,53 @@ const getmeController = async (req, res) => {
             })
     }
 }
+
+/**
+ * @description Google callback
+ * @route GET /api/v1/auth/google/callback
+ * @access Public
+ */
+const googleCallbackController = async (req, res) => {
+    try {
+        const profile = req.user
+        if (!profile || !profile.emails || !profile.emails[0].value) {
+            return res.redirect(`http://localhost:5173/login`);
+        }
+
+        const email = profile.emails[0].value;
+        let user = await UserModel.findOne({ email });
+
+        if (!user) {
+            user = await UserModel.create({
+                username: profile.displayName,
+                email,
+                password: `${profile.displayName.toLowerCase()}${Math.random().toString(36).slice(-8)}@#`
+            })
+        }
+
+        const token = jwt.sign({
+            id: user._id
+        }, process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            })
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 24 * 60 * 60 * 1000
+        })
+        res.redirect(`http://localhost:5173`);
+
+    } catch (error) {
+        console.error("Google callback error:", error)
+        res.redirect(`http://localhost:5173/login`);
+    }
+}
 export {
     registerController,
     loginController,
     logoutController,
-    getmeController
+    getmeController,
+    googleCallbackController
 }
