@@ -5,6 +5,7 @@ import morgan from "morgan"
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20"
 import authRoutes from "./routes/auth.routes.js"
+import aiRoutes from "./routes/ai.routes.js"
 
 const app = express()
 
@@ -28,5 +29,6 @@ passport.use(new GoogleStrategy({
 
 // Routes
 app.use("/api/v1/auth", authRoutes)
+app.use("/api/v1/interview-report", aiRoutes)
 
 export default app

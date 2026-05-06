@@ -9,13 +9,14 @@ const technicalQuestionsSchema = new mongoose.Schema({
         type: String,
         required: [true, "Answer is required"]
     },
-    itention: {
+    intention: {
         type: String,
         required: [true, "Intention is required"]
     },
     importance: {
         type: String,
-        enum: ["HIGH", "MEDIUM", "LOW"],
+        enum: ["high", "medium", "low"],
+        lowercase: true,
         required: [true, "Importance is required"]
     }
 }, {
@@ -37,7 +38,8 @@ const behavioralQuestionsSchema = new mongoose.Schema({
     },
     importance: {
         type: String,
-        enum: ["HIGH", "MEDIUM", "LOW"],
+        enum: ["high", "medium", "low"],
+        lowercase: true,
         required: [true, "Importance is required"]
     }
 }, {
@@ -52,7 +54,8 @@ const skillGapSchema = new mongoose.Schema({
     },
     severity: {
         type: String,
-        enum: ["HIGH", "MEDIUM", "LOW"],
+        enum: ["high", "medium", "low"],
+        lowercase: true,
         required: [true, "Severity is required"]
     }
 }, {
@@ -77,6 +80,11 @@ const preperationPlanSchema = new mongoose.Schema({
 })
 
 const interviewReportSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: [true, "User is required"]
+    },
     job_description: {
         type: String,
         required: [true, "Job description is required"],
