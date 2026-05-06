@@ -37,4 +37,58 @@ const generateInterviewReportController = async (req, res) => {
     }
 }
 
-export default generateInterviewReportController
+const getAllInterviewReports = async (req, res) => {
+    try {
+        const userID = req.user._id
+        const interviewReports = await interviewReportModel.find({
+            user: userID
+        }).populate("user", "name email").sort({ createdAt: -1 })
+            .select("title")
+        return res.status(200)
+            .json({
+                success: true,
+                message: "Interview reports fetched successfully",
+                data: interviewReports
+            })
+    } catch (error) {
+        return res.status(500)
+            .json({
+                success: false,
+                message: error.message
+            })
+    }
+}
+
+const getSingleInterviewReport = async (req, res) => {
+    try {
+        const userID = req.user._id
+        const reportID = req.params.reportID
+        const interviewReport = await interviewReportModel.findOne({
+            _id: reportID,
+            user: userID
+        }).populate("user", "name email")
+
+        if (!interviewReport) {
+            return res.status(404)
+                .json({
+                    success: false,
+                    message: "Interview report not found"
+                })
+        }
+
+        return res.status(200)
+            .json({
+                success: true,
+                message: "Interview report fetched successfully",
+                data: interviewReport
+            })
+    } catch (error) {
+        return res.status(500)
+            .json({
+                success: false,
+                message: error.message
+            })
+    }
+}
+
+export { generateInterviewReportController, getAllInterviewReports, getSingleInterviewReport }

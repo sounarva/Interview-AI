@@ -107,7 +107,12 @@ const interviewReportSchema = new mongoose.Schema({
     technical_questions: [technicalQuestionsSchema],
     behavioral_questions: [behavioralQuestionsSchema],
     skill_gaps: [skillGapSchema],
-    preparation_plan: [preperationPlanSchema]
+    preparation_plan: [preperationPlanSchema],
+    title: {
+        type: String,
+        required: [true, "Title is required"],
+        trim: true
+    }
 }, {
     timestamps: true
 })
