@@ -3,6 +3,7 @@ import Register from "../features/auth/pages/Register";
 import Login from "../features/auth/pages/Login";
 import Protected from "../shared/components/Protected";
 import Home from "../features/interview/pages/Home";
+import SingleInterviewReport from "../features/interview/pages/SingleInterviewReport";
 
 const router = createBrowserRouter([
     {
@@ -20,9 +21,9 @@ const router = createBrowserRouter([
         </Protected>
     },
     {
-        path: "/interview-report",
+        path: "/interview-report/:id",
         element: <Protected>
-            <h1>Interview Report</h1>
+            <SingleInterviewReport />
         </Protected>
     }
 ])

@@ -12,7 +12,7 @@ const Home = () => {
 
     const fileInputRef = useRef(null);
     const { createInterviewReport } = useInterview()
-    const { loading } = useSelector((state) => state.interview)
+    const { loading, singleInterviewReport } = useSelector((state) => state.interview)
     const navigate = useNavigate();
 
     const handleDragOver = (e) => {
@@ -58,7 +58,7 @@ const Home = () => {
 
         const response = await createInterviewReport({ formData });
         if (response.success) {
-            navigate('/interview-report');
+            navigate(`/interview-report/${response.data._id}`);
         }
 
     };

@@ -9,3 +9,8 @@ export const createInterviewReportApi = async ({ formData }) => {
     const response = await BASE_API.post("/analyze", formData)
     return response;
 }
+
+export const getSingleInterviewReportApi = async ({ reportID }) => {
+    const response = await BASE_API.get(`/get-report/${reportID}`)
+    return response;
+}
