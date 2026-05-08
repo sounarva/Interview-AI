@@ -4,22 +4,21 @@ import { PDFParse } from "pdf-parse"
 
 const generateInterviewReportController = async (req, res) => {
     try {
+        const { selfIntroduction, jobDescription } = req.body
+        
         const resumeContent = await (new PDFParse(Uint8Array.from(req.file.buffer))).getText();
-        const { self_introduction, job_description } = req.body
 
         const interviewReport = await generateInterviewReport({
             resume: resumeContent.text,
-            selfIntroduction: self_introduction,
-            jobDescription: job_description
+            selfIntroduction: selfIntroduction,
+            jobDescription: jobDescription
         })
-
-        // console.log(interviewReport);
 
         const generatedReport = await interviewReportModel.create({
             user: req.user._id,
             resume: resumeContent.text,
-            self_introduction: self_introduction,
-            job_description: job_description,
+            self_introduction: selfIntroduction || "-",
+            job_description: jobDescription || "-",
             ...interviewReport
         })
         return res.status(201)

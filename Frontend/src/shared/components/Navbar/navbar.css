@@ -1,0 +1,128 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: var(--home-surface, #FFF9F2);
+    border-bottom: 1px solid var(--home-card-border, #FCE1CE);
+    position: relative;
+    z-index: 100;
+    font-family: 'Inter', sans-serif;
+}
+
+.navbar-logo {
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--home-on-surface, #1C1B23);
+    letter-spacing: -0.02em;
+    user-select: none;
+}
+
+.navbar-brand-highlight {
+    color: var(--home-primary, #F97316);
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-profile-container {
+    position: relative;
+}
+
+.navbar-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    padding: 6px 12px 6px 6px;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.navbar-profile-btn:hover {
+    background-color: white;
+    border-color: var(--home-card-border, #FCE1CE);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.navbar-profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.2);
+}
+
+.navbar-profile-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--home-on-surface, #1C1B23);
+}
+
+.navbar-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--home-outline-variant, #C8C4D7);
+    transition: transform 0.2s ease;
+}
+
+.navbar-chevron.open {
+    transform: rotate(180deg);
+}
+
+.navbar-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background-color: white;
+    border: 1px solid var(--home-card-border, #FCE1CE);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    min-width: 160px;
+    overflow: hidden;
+    padding: 8px;
+    animation: dropdownFadeIn 0.2s ease forwards;
+    transform-origin: top right;
+}
+
+.navbar-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: #BA1A1A; /* Error color for logout */
+    transition: background-color 0.2s ease;
+}
+
+.navbar-dropdown-item:hover {
+    background-color: rgba(186, 26, 26, 0.08);
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

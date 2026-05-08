@@ -29,8 +29,8 @@ const interviewReportSchema = z.object({
         day: z.number().describe("The day number in the preparation plan, starting from 1"),
         focus: z.string().describe("The main focus of this day in the preparation plan, e.g. data structures, system design, mock interviews etc."),
         tasks: z.array(z.string()).describe("List of tasks to be done on this day to follow the preparation plan, e.g. read a specific book or article, solve a set of problems, watch a video etc.")
-    })).describe("A day-wise preparation plan for the candidate to follow in order to prepare for the interview effectively"),
-    title: z.string().describe("A short title for the interview report")
+    })).describe("A 7-day preparation plan for the candidate to follow in order to prepare for the interview effectively"),
+    title: z.string().describe("A short title for the interview report and the title should be concise, descriptive and follow this format: 'Backend Engineer Interview Preparation Plan' and please keep in mind that this title is an example and you should generate a title based on the job description and resume provided by the user. Do not include score or role or company name in the title.")
 })
 
 const structuredModel = model.withStructuredOutput(interviewReportSchema);

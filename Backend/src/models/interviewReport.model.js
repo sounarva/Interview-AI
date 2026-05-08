@@ -95,7 +95,6 @@ const interviewReportSchema = new mongoose.Schema({
     },
     self_introduction: {
         type: String,
-        required: [true, "Self Introduction is required"],
         trim: true
     },
     score: {
