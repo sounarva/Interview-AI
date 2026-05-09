@@ -42,7 +42,7 @@ const getAllInterviewReports = async (req, res) => {
         const interviewReports = await interviewReportModel.find({
             user: userID
         }).populate("user", "name email").sort({ createdAt: -1 })
-            .select("title")
+            .select("title createdAt")
         return res.status(200)
             .json({
                 success: true,

@@ -1,0 +1,792 @@
+/* ============================================
+   Dashboard Page - "Executive Precision" Light Theme
+   Matches the orange + white design system
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+    --dash-primary: #F97316;
+    --dash-primary-dark: #EA580C;
+    --dash-accent: #FB923C;
+    --dash-accent-gold: #FBBF24;
+    --dash-surface: #FFF9F2;
+    --dash-surface-container: #FDE8D7;
+    --dash-surface-glass: rgba(255, 255, 255, 0.85);
+    --dash-on-surface: #1C1B23;
+    --dash-on-surface-variant: #474554;
+    --dash-outline: #E2DFE9;
+    --dash-outline-variant: #C8C4D7;
+    --dash-card-border: #FCE1CE;
+    --dash-shadow-orange: rgba(249, 115, 22, 0.08);
+    --dash-shadow-soft: rgba(0, 0, 0, 0.03);
+    --dash-gradient: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+    --dash-radius-card: 20px;
+    --dash-radius-badge: 10px;
+    --dash-radius-button: 12px;
+    --dash-transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --dash-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Page Container ── */
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--dash-surface);
+    font-family: var(--dash-font);
+    color: var(--dash-on-surface);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ── Background Animated Glows ── */
+.dashboard-bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: dashGlowFadeIn 1.5s ease-out forwards;
+}
+
+.dashboard-bg-glow--1 {
+    width: 550px;
+    height: 550px;
+    background: rgba(249, 115, 22, 0.1);
+    top: -180px;
+    left: -120px;
+    animation-delay: 0.2s;
+}
+
+.dashboard-bg-glow--2 {
+    width: 450px;
+    height: 450px;
+    background: rgba(251, 191, 36, 0.08);
+    bottom: -80px;
+    right: -80px;
+    animation-delay: 0.5s;
+}
+
+.dashboard-bg-glow--3 {
+    width: 350px;
+    height: 350px;
+    background: rgba(249, 115, 22, 0.06);
+    top: 45%;
+    right: 15%;
+    animation-delay: 0.8s;
+}
+
+@keyframes dashGlowFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ── Floating Particles ── */
+.dashboard-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--dash-primary);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    animation: dashParticleFloat 8s ease-in-out infinite;
+}
+
+.dashboard-particle:nth-child(1) {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 7s;
+}
+
+.dashboard-particle:nth-child(2) {
+    top: 45%;
+    left: 85%;
+    animation-delay: 2s;
+    animation-duration: 9s;
+    width: 3px;
+    height: 3px;
+}
+
+.dashboard-particle:nth-child(3) {
+    top: 70%;
+    left: 30%;
+    animation-delay: 4s;
+    animation-duration: 6s;
+}
+
+.dashboard-particle:nth-child(4) {
+    top: 25%;
+    left: 65%;
+    animation-delay: 1s;
+    animation-duration: 10s;
+    width: 5px;
+    height: 5px;
+}
+
+.dashboard-particle:nth-child(5) {
+    top: 85%;
+    left: 55%;
+    animation-delay: 3s;
+    animation-duration: 8s;
+    width: 3px;
+    height: 3px;
+}
+
+@keyframes dashParticleFloat {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    20% {
+        opacity: 0.35;
+        transform: translateY(-20px) scale(1);
+    }
+
+    50% {
+        opacity: 0.15;
+        transform: translateY(-50px) scale(0.8);
+    }
+
+    80% {
+        opacity: 0.3;
+        transform: translateY(-30px) scale(1.1);
+    }
+}
+
+/* ── Hero Section ── */
+.dashboard-hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 72px 24px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: dashFadeInDown 0.8s ease-out 0.3s forwards;
+}
+
+.dashboard-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: rgba(249, 115, 22, 0.08);
+    border: 1px solid rgba(249, 115, 22, 0.15);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dash-primary-dark);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+}
+
+.dashboard-hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dash-primary);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+    animation: dashPulseDot 2s ease-in-out infinite;
+}
+
+@keyframes dashPulseDot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 6px rgba(249, 115, 22, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 14px rgba(249, 115, 22, 0.5);
+    }
+}
+
+.dashboard-hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+    color: var(--dash-on-surface);
+}
+
+.dashboard-hero-title-gradient {
+    background: var(--dash-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    position: relative;
+}
+
+.dashboard-hero-title-gradient::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--dash-gradient);
+    opacity: 0.3;
+    border-radius: 2px;
+}
+
+.dashboard-hero-subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--dash-on-surface-variant);
+    line-height: 1.6;
+    max-width: 580px;
+    margin: 0 auto 36px;
+}
+
+/* ── Elegant Divider ── */
+.dashboard-hero-divider {
+    width: 200px;
+    height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(249, 115, 22, 0.3) 30%,
+            var(--dash-primary) 50%,
+            rgba(249, 115, 22, 0.3) 70%,
+            transparent 100%);
+    position: relative;
+}
+
+.dashboard-hero-divider::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 5px;
+    background: var(--dash-primary);
+    filter: blur(6px);
+    opacity: 0.4;
+}
+
+/* ── Reports Container ── */
+.dashboard-reports-container {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    width: 100%;
+}
+
+.dashboard-reports-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: dashFadeInUp 0.6s ease-out 0.5s forwards;
+}
+
+.dashboard-reports-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dash-on-surface);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.dashboard-reports-title-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--dash-primary);
+}
+
+.dashboard-reports-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dash-on-surface-variant);
+    padding: 5px 14px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--dash-card-border);
+    border-radius: 100px;
+}
+
+/* ── Report Cards List ── */
+.dashboard-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ── Individual Report Card ── */
+.dashboard-report-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    background: var(--dash-surface-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--dash-card-border);
+    border-radius: var(--dash-radius-card);
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.02),
+        0 1px 3px rgba(249, 115, 22, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all var(--dash-transition);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+
+    /* Staggered fade-in */
+    opacity: 0;
+    animation: dashCardFadeIn 0.5s ease-out forwards;
+}
+
+/* Top shimmer on hover */
+.dashboard-report-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(249, 115, 22, 0.2) 50%,
+            transparent 100%);
+    opacity: 0;
+    transition: opacity var(--dash-transition);
+}
+
+/* Shimmer sweep on hover */
+.dashboard-report-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(249, 115, 22, 0.03),
+            transparent);
+    transition: 0.6s;
+    pointer-events: none;
+}
+
+.dashboard-report-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(249, 115, 22, 0.25);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.04),
+        0 4px 12px rgba(249, 115, 22, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-report-card:hover::before {
+    opacity: 1;
+}
+
+.dashboard-report-card:hover::after {
+    left: 150%;
+    transition: 0.8s ease-in-out;
+}
+
+/* Card animation stagger */
+.dashboard-report-card:nth-child(1) {
+    animation-delay: 0.6s;
+}
+
+.dashboard-report-card:nth-child(2) {
+    animation-delay: 0.7s;
+}
+
+.dashboard-report-card:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.dashboard-report-card:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.dashboard-report-card:nth-child(5) {
+    animation-delay: 1.0s;
+}
+
+.dashboard-report-card:nth-child(6) {
+    animation-delay: 1.1s;
+}
+
+/* Card accent line (left) */
+.dashboard-card-accent {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--dash-gradient);
+    border-radius: 0 3px 3px 0;
+    transition: height var(--dash-transition);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.15);
+}
+
+.dashboard-report-card:hover .dashboard-card-accent {
+    height: 40%;
+}
+
+/* Card icon */
+.dashboard-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(249, 115, 22, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--dash-primary);
+    transition: all var(--dash-transition);
+}
+
+.dashboard-report-card:hover .dashboard-card-icon {
+    background: var(--dash-primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Card left content */
+.dashboard-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dash-on-surface);
+    margin: 0 0 5px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-card-id {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--dash-outline-variant);
+    margin: 0;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    letter-spacing: 0.02em;
+}
+
+.dashboard-card-id-label {
+    color: var(--dash-on-surface-variant);
+    font-family: var(--dash-font);
+    font-weight: 500;
+}
+
+/* Card center - date badge */
+.dashboard-card-date-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--dash-outline);
+    border-radius: var(--dash-radius-badge);
+    flex-shrink: 0;
+    transition: all var(--dash-transition);
+}
+
+.dashboard-report-card:hover .dashboard-card-date-badge {
+    border-color: rgba(249, 115, 22, 0.2);
+    background: rgba(249, 115, 22, 0.04);
+}
+
+.dashboard-card-date-icon {
+    color: var(--dash-outline-variant);
+    display: flex;
+    align-items: center;
+    transition: color var(--dash-transition);
+}
+
+.dashboard-report-card:hover .dashboard-card-date-icon {
+    color: var(--dash-primary);
+}
+
+.dashboard-card-date-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dash-on-surface-variant);
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+/* Card right - Open Report button */
+.dashboard-card-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: #fff;
+    color: var(--dash-on-surface);
+    border: 1.5px solid var(--dash-card-border);
+    border-radius: var(--dash-radius-button);
+    font-family: var(--dash-font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--dash-transition);
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.dashboard-card-action::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dash-gradient);
+    opacity: 0;
+    transition: opacity var(--dash-transition);
+    border-radius: inherit;
+}
+
+.dashboard-card-action:hover {
+    color: #fff;
+    border-color: var(--dash-primary);
+    background: var(--dash-primary);
+    box-shadow:
+        0 6px 20px rgba(249, 115, 22, 0.25),
+        0 2px 6px rgba(249, 115, 22, 0.15);
+    transform: translateY(-2px);
+}
+
+.dashboard-card-action:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+.dashboard-card-action-text,
+.dashboard-card-action-icon {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-card-action-icon {
+    display: flex;
+    align-items: center;
+    transition: transform var(--dash-transition);
+}
+
+.dashboard-card-action:hover .dashboard-card-action-icon {
+    transform: translateX(3px);
+}
+
+/* ── Empty State ── */
+.dashboard-empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    opacity: 0;
+    animation: dashFadeInUp 0.6s ease-out 0.6s forwards;
+}
+
+.dashboard-empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: rgba(249, 115, 22, 0.06);
+    border: 1px solid rgba(249, 115, 22, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dash-outline-variant);
+}
+
+.dashboard-empty-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--dash-on-surface);
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-empty-subtitle {
+    font-size: 15px;
+    color: var(--dash-on-surface-variant);
+    margin: 0 0 32px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.dashboard-empty-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: var(--dash-gradient);
+    color: #fff;
+    border: none;
+    border-radius: var(--dash-radius-button);
+    font-family: var(--dash-font);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--dash-transition);
+    box-shadow:
+        0 8px 20px rgba(249, 115, 22, 0.25),
+        0 2px 5px rgba(249, 115, 22, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-empty-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.dashboard-empty-cta:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(249, 115, 22, 0.35),
+        0 4px 8px rgba(249, 115, 22, 0.2);
+}
+
+.dashboard-empty-cta:hover::before {
+    left: 150%;
+    transition: 0.7s ease-in-out;
+}
+
+.dashboard-empty-cta:active {
+    transform: translateY(0);
+}
+
+/* ── Noise Overlay ── */
+.dashboard-noise-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.25;
+}
+
+/* ── Animations ── */
+@keyframes dashFadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dashFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dashCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+    .dashboard-report-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .dashboard-card-date-badge {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dashboard-card-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .dashboard-hero-title {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 640px) {
+    .dashboard-hero {
+        padding: 48px 16px 32px;
+    }
+
+    .dashboard-hero-title {
+        font-size: 28px;
+    }
+
+    .dashboard-hero-subtitle {
+        font-size: 15px;
+    }
+
+    .dashboard-reports-container {
+        padding: 24px 16px 64px;
+    }
+
+    .dashboard-report-card {
+        padding: 20px;
+    }
+}

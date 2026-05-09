@@ -25,6 +25,64 @@
 .navbar-right {
     display: flex;
     align-items: center;
+    gap: 24px;
+}
+
+.navbar-new-report-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: transparent;
+    color: var(--home-primary, #F97316);
+    border: 1.5px solid var(--home-primary, #F97316);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.navbar-new-report-btn:hover {
+    background-color: var(--home-primary, #F97316);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
+}
+
+.navbar-new-report-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+}
+
+
+.navbar-browse-reports-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--home-primary, #F97316);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+}
+
+.navbar-browse-reports-btn:hover {
+    background-color: #E66A14;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
+}
+
+.navbar-browse-reports-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
 }
 
 .navbar-profile-container {

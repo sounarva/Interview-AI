@@ -14,3 +14,8 @@ export const getSingleInterviewReportApi = async ({ reportID }) => {
     const response = await BASE_API.get(`/get-report/${reportID}`)
     return response;
 }
+
+export const allInterviewReportsApi = async () => {
+    const response = await BASE_API.get(`/get-reports`)
+    return response;
+}
