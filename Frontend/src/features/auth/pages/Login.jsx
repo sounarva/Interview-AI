@@ -97,13 +97,13 @@ const Login = () => {
                                 <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                             </svg>
-                            Mock Interviews
+                            Questions from Real Interview
                         </div>
                         <div className="hero-chip">
                             <svg className="hero-chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
                             </svg>
-                            Career Tracking
+                        Dedicated Preparation Plan
                         </div>
                     </div>
                 </div>

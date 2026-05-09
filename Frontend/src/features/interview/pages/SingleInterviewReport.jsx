@@ -212,7 +212,7 @@ const SingleInterviewReport = () => {
                                 {singleInterviewReport?.score}<span>%</span>
                             </div>
                         </div>
-                        <div className="score-desc">Strong frontend alignment.<br />Backend depth can improve.</div>
+                        <div className="score-desc">Your overall profile-to-job alignment score based on AI analysis.</div>
                     </div>
 
                     <div className="skills-gap-container fade-in" style={{ animationDelay: '0.1s' }}>
