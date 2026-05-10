@@ -196,7 +196,7 @@ const googleCallbackController = async (req, res) => {
     try {
         const profile = req.user
         if (!profile || !profile.emails || !profile.emails[0].value) {
-            return res.redirect(`http://localhost:5173/login`);
+            return res.redirect(`http://localhost:3000/login`);
         }
 
         const email = profile.emails[0].value;
@@ -222,11 +222,11 @@ const googleCallbackController = async (req, res) => {
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
-        res.redirect(`http://localhost:5173`);
+        res.redirect(`http://localhost:3000`);
 
     } catch (error) {
         console.error("Google callback error:", error)
-        res.redirect(`http://localhost:5173/login`);
+        res.redirect(`http://localhost:3000/login`);
     }
 }
 export {
