@@ -60,7 +60,7 @@ export const useAuth = () => {
     }
 
     const googleLogin = () => {
-        window.location.href = "http://localhost:3000/api/v1/auth/google"
+        window.location.href = "/api/v1/auth/google"
     }
 
     return {
