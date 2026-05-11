@@ -47,7 +47,7 @@ const registerController = async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: true,
+            secure: false, // Set to true if using HTTPS
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
@@ -111,7 +111,7 @@ const loginController = async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: true,
+            secure: false, // Set to true if using HTTPS
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
@@ -196,7 +196,8 @@ const googleCallbackController = async (req, res) => {
     try {
         const profile = req.user
         if (!profile || !profile.emails || !profile.emails[0].value) {
-            return res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com/login`);
+            const baseUrl = process.env.BASE_URL || "http://localhost:5173";
+            return res.redirect(`${baseUrl}/login`);
         }
 
         const email = profile.emails[0].value;
@@ -218,15 +219,17 @@ const googleCallbackController = async (req, res) => {
             })
         res.cookie("token", token, {
             httpOnly: true,
-            secure: true,
+            secure: false, // Set to true if using HTTPS
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
-        res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com`);
+        const baseUrl = process.env.BASE_URL || "http://localhost:5173";
+        res.redirect(`${baseUrl}`);
 
     } catch (error) {
         console.error("Google callback error:", error)
-        res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com/login`);
+        const baseUrl = process.env.BASE_URL || "http://localhost:5173";
+        res.redirect(`${baseUrl}/login`);
     }
 }
 export {
