@@ -196,7 +196,7 @@ const googleCallbackController = async (req, res) => {
     try {
         const profile = req.user
         if (!profile || !profile.emails || !profile.emails[0].value) {
-            return res.redirect(`http://localhost:3000/login`);
+            return res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com/login`);
         }
 
         const email = profile.emails[0].value;
@@ -222,11 +222,11 @@ const googleCallbackController = async (req, res) => {
             sameSite: "strict",
             maxAge: 24 * 60 * 60 * 1000
         })
-        res.redirect(`http://localhost:3000`);
+        res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com`);
 
     } catch (error) {
         console.error("Google callback error:", error)
-        res.redirect(`http://localhost:3000/login`);
+        res.redirect(`http://interview-ai-ALB-914455736.ap-south-1.elb.amazonaws.com/login`);
     }
 }
 export {

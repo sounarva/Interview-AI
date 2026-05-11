@@ -6,6 +6,10 @@ import { Strategy as GoogleStrategy } from "passport-google-oauth20"
 import authRoutes from "./routes/auth.routes.js"
 import aiRoutes from "./routes/ai.routes.js"
 import path from "path"
+import { fileURLToPath } from "url"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 const app = express()
 app.use(passport.initialize());
